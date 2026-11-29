@@ -104,7 +104,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 .top .name{display:inline-flex;align-items:center}.top .name .wm-stamp{display:block;width:44px;height:44px;transform:rotate(-4deg);transition:transform .35s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 4px 8px rgba(38,36,31,.18))}.top .name:hover .wm-stamp{transform:rotate(3deg) scale(1.06)}
 @media (max-width:520px){.top .name .wm-stamp{width:38px;height:38px}}</style>
 
-<link rel="stylesheet" href="/assets/v9.css?v=20261129k">
+<link rel="stylesheet" href="/assets/v9.css?v=20261129l">
 </head>
 <body>
 
@@ -132,7 +132,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 <div class="chrome">
   <div class="wrap">
     <header class="top">
-      <a class="name" href="/" aria-label="Rupam Gumber, home"><img class="wm-stamp" src="/favicon.svg" width="44" height="44" alt=""></a>
+      <a class="name" href="/" aria-label="Rupam Gumber, home"><svg class="wm-stamp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><defs><mask id="wm-m"><rect width="64" height="64" fill="#fff"/><g fill="#000"><circle cx="2.00" cy="2.00" r="2.6"/><circle cx="2.00" cy="62.00" r="2.6"/><circle cx="2.00" cy="2.00" r="2.6"/><circle cx="62.00" cy="2.00" r="2.6"/><circle cx="10.57" cy="2.00" r="2.6"/><circle cx="10.57" cy="62.00" r="2.6"/><circle cx="2.00" cy="10.57" r="2.6"/><circle cx="62.00" cy="10.57" r="2.6"/><circle cx="19.14" cy="2.00" r="2.6"/><circle cx="19.14" cy="62.00" r="2.6"/><circle cx="2.00" cy="19.14" r="2.6"/><circle cx="62.00" cy="19.14" r="2.6"/><circle cx="27.71" cy="2.00" r="2.6"/><circle cx="27.71" cy="62.00" r="2.6"/><circle cx="2.00" cy="27.71" r="2.6"/><circle cx="62.00" cy="27.71" r="2.6"/><circle cx="36.29" cy="2.00" r="2.6"/><circle cx="36.29" cy="62.00" r="2.6"/><circle cx="2.00" cy="36.29" r="2.6"/><circle cx="62.00" cy="36.29" r="2.6"/><circle cx="44.86" cy="2.00" r="2.6"/><circle cx="44.86" cy="62.00" r="2.6"/><circle cx="2.00" cy="44.86" r="2.6"/><circle cx="62.00" cy="44.86" r="2.6"/><circle cx="53.43" cy="2.00" r="2.6"/><circle cx="53.43" cy="62.00" r="2.6"/><circle cx="2.00" cy="53.43" r="2.6"/><circle cx="62.00" cy="53.43" r="2.6"/><circle cx="62.00" cy="2.00" r="2.6"/><circle cx="62.00" cy="62.00" r="2.6"/><circle cx="2.00" cy="62.00" r="2.6"/><circle cx="62.00" cy="62.00" r="2.6"/></g></mask></defs><g mask="url(#wm-m)"><rect x="2" y="2" width="60" height="60" fill="#F2E5CB"/><g stroke="#26241F" stroke-width="3.4"><circle cx="22.5" cy="25" r="8.6" fill="#FFFDF7"/><circle cx="41.5" cy="25" r="8.6" fill="#FFFDF7"/></g><g class="pp" data-cx="22.5" data-cy="25" transform="translate(3 1)"><circle cx="22.5" cy="25" r="4.2" fill="#26241F"/><circle cx="21.2" cy="23.4" r="1.3" fill="#FFFDF7"/></g><g class="pp" data-cx="41.5" data-cy="25" transform="translate(2 1)"><circle cx="41.5" cy="25" r="4.2" fill="#26241F"/><circle cx="40.2" cy="23.4" r="1.3" fill="#FFFDF7"/></g><path d="M-2 64 V41 Q32 27 66 41 V64 Z" fill="#7E9A3E"/></g></svg></a>
       <nav aria-label="Main">
         <a href="/playground/">Playground</a>
         <a href="/about/">About</a>
@@ -241,6 +241,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
   fit(); addEventListener('resize',function(){ fit(); });
 })();
 </script>
-<script src="/assets/v9.js?v=20261129k"></script>
+<script src="/assets/v9.js?v=20261129l"></script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;addEventListener('pointermove',function(e){document.querySelectorAll('.wm-stamp').forEach(function(sv){var r=sv.getBoundingClientRect();if(!r.width)return;var k=r.width/64;sv.querySelectorAll('.pp').forEach(function(g){var cx=r.left+(+g.dataset.cx)*k,cy=r.top+(+g.dataset.cy)*k,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1,m=3.6*Math.min(1,d/140);g.setAttribute('transform','translate('+(dx/d*m).toFixed(2)+' '+(dy/d*m).toFixed(2)+')');});});},{passive:true});})();</script>
 </body>
 </html>
