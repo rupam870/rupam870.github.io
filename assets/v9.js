@@ -3,7 +3,7 @@
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root=document.createElement('span'); root.className='tc'; root.setAttribute('aria-hidden','true');
-  var N=6, ops=[.85,.7,.55,.4,.28,.16], h='<span class="tc-verb"><span class="tc-verb__in"><span class="tc-verb__w"></span></span></span><span class="tc-trail">';
+  var N=9, ops=[.9,.8,.7,.6,.5,.4,.3,.22,.14], h='<span class="tc-verb"><span class="tc-verb__in"><span class="tc-verb__w"></span></span></span><span class="tc-trail">';
   for(var i=0;i<N;i++) h+='<span class="tc-trail__dot" style="opacity:'+ops[i]+'"></span>';
   h+='</span><span class="tc-ball"><span class="tc-ball__in"><span class="tc-ball__dot"></span></span></span>';
   root.innerHTML=h;
@@ -16,7 +16,7 @@
     ball.style.transform='translate('+mx+'px,'+my+'px)';
     vx+=(mx-vx)*.35; vy+=(my-vy)*.35; verb.style.transform='translate('+vx+'px,'+vy+'px)';
     var px=mx,py=my;
-    for(var i=0;i<N;i++){var p=pts[i],k=RM?1:.42; p.x+=(px-p.x)*k; p.y+=(py-p.y)*k; dots[i].style.transform='translate('+p.x+'px,'+p.y+'px) scale('+(1-i*.1)+')'; px=p.x; py=p.y;}
+    for(var i=0;i<N;i++){var p=pts[i],k=.3; p.x+=(px-p.x)*k; p.y+=(py-p.y)*k; dots[i].style.transform='translate('+p.x+'px,'+p.y+'px) scale('+(1-i*.07)+')'; px=p.x; py=p.y;}
     var still=Math.abs(pts[N-1].x-mx)<.3&&Math.abs(pts[N-1].y-my)<.3&&Math.abs(vx-mx)<.3;
     raf=still?0:requestAnimationFrame(tick);
   }
