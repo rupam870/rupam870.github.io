@@ -58,11 +58,11 @@
   [[420,function(){look(-3.4,0.6);}],[800,function(){look(3.4,0.4);}],[1180,function(){look(0,3.4);}],[1600,function(){look(2.4,-2.4);}]].forEach(function(s){lookT.push(setTimeout(s[1],s[0]));});
   el.addEventListener('pointermove',function(e){lookT.forEach(clearTimeout);lookAt(e.clientX,e.clientY);});
   function flyHome(){var to=document.querySelector('.top .name .wm-stamp');if(!to)return;var a=logo.getBoundingClientRect(),b=to.getBoundingClientRect();if(!b.width||!a.width)return;
-    var c=logo.cloneNode(true);c.querySelector('mask').id='pl-m2';c.querySelector('[mask]').setAttribute('mask','url(#pl-m2)');
-    c.style.cssText='position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;margin:0;z-index:2147483300;pointer-events:none;transform-origin:0 0;transition:transform .7s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 6px 12px rgba(38,36,31,.25))';
+    var c=logo.cloneNode(true);c.querySelector('mask').id='pl-m2';c.querySelector('[mask]').setAttribute('mask','url(#pl-m2)');c.setAttribute('class','pre-logo-fly');[].forEach.call(c.querySelectorAll('.pl-eye'),function(g){g.style.animation='none';g.style.transform='none';});
+    c.style.cssText='position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;margin:0;z-index:2147483300;pointer-events:none;transform-origin:0 0;transform:rotate(-4deg);transition:transform .85s cubic-bezier(.65,0,.25,1);filter:drop-shadow(0 6px 12px rgba(38,36,31,.25))';
     document.body.appendChild(c);to.style.opacity='0';logo.style.visibility='hidden';
     requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+(b.width/a.width)+') rotate(-4deg)';});});
-    setTimeout(function(){to.style.opacity='';c.remove();},760);}
+    setTimeout(function(){to.style.opacity='';c.remove();},900);}
   function close(){if(closed)return;closed=true;lookT.forEach(clearTimeout);try{flyHome();}catch(e){}el.classList.add('out');document.documentElement.classList.remove('pre-on');setTimeout(function(){el.remove();},700);}
   el.querySelector('.pre-skip').addEventListener('click',close);el.addEventListener('click',function(e){if(phase>=1)close();});
   addEventListener('keydown',function(e){if(e.key==='Escape')close();},{once:true});
