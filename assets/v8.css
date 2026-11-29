@@ -117,3 +117,8 @@ main:has(.intro.v2){padding-top:28px!important}
 }
 /* no tape on the hero photo */
 .hero-me .hm-photo::before{display:none!important}
+/* more air above the hero line, less between the four points and the meadow (desktop) */
+@media (min-width:821px){
+  main:has(.intro.v2){padding-top:68px!important}
+  .intro.v2{padding-bottom:122px!important}
+}
