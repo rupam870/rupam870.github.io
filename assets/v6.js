@@ -1,4 +1,4 @@
-/* v6 — loading screen: the meadow paints itself in, I land on the hill, a plane flies Gurgaon → San Francisco */
+/* v6 — loading screen: the meadow paints itself in and I land on the hill */
 (function(){
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var home=!location.hash||location.hash==='#/'||location.hash==='#';
@@ -8,9 +8,6 @@
 
   var el=document.createElement('div');el.className='pre';el.setAttribute('aria-hidden','true');
   el.innerHTML='<canvas class="pre-paint"></canvas><canvas class="pre-flow"></canvas>'+
-   '<svg class="pre-route" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M90 250 C 330 40, 690 30, 910 170"/></svg>'+
-   '<span class="pre-pin a">Gurgaon<i>now</i></span><span class="pre-pin b">San Francisco<i>next</i></span>'+
-   '<span class="pre-plane"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></span>'+
    '<figure class="pre-me"><span class="tape"></span><img src="/img/pc-me.webp" alt=""><figcaption>me, on my way</figcaption></figure>'+
    '<div class="pre-copy"><p class="pre-k">painting the meadow <b>0%</b></p><p class="pre-h"><span>Building</span> <span>a</span> <em>big</em> <span>life.</span></p></div>'+
    '<button class="pre-skip" type="button">skip</button>';
@@ -61,7 +58,7 @@
     if(img.complete&&img.naturalWidth){drawMask(t);cx.clearRect(0,0,W,H);cx.globalCompositeOperation='source-over';cx.drawImage(mask,0,0,W,H);cx.globalCompositeOperation='source-in';cover(cx,img);cx.globalCompositeOperation='source-over';}
     var pct=Math.min(100,Math.round(t/PAINT*100));k.textContent=pct+'%';
     if(t>PAINT*.55&&phase<1){phase=1;el.classList.add('me');}
-    if(t>PAINT&&phase<2){phase=2;el.classList.add('fly');bloomRow(now);k.parentNode.innerHTML='Gurgaon <span class="arr">→</span> San Francisco';}
+    if(t>PAINT&&phase<2){phase=2;el.classList.add('fly');bloomRow(now);}
     if(phase>=2)drawFlowers(now);
     if(phase===2&&t>PAINT+1150){phase=3;doneAt=now;}
     if(phase===3&&now-doneAt>650){close();return;}
