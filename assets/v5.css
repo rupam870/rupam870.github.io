@@ -36,3 +36,4 @@
 .peek.on .pk-dots{opacity:1}
 .pk-dots i{width:6px;height:6px;border-radius:50%;background:rgba(38,36,31,.25);box-shadow:0 0 0 2px rgba(255,253,247,.8);transition:background .2s,transform .2s}
 .pk-dots i.on{background:#26241F;transform:scale(1.25)}
+.pk-tape{display:none!important}
