@@ -25,3 +25,14 @@
 .pk-card:nth-child(3) .pk-tape{background:rgba(158,205,220,.8)}
 @media (prefers-reduced-motion:reduce){.pk-card{transition:opacity .15s}}
 .intro.v2 .proof b.pk{width:fit-content;display:block!important}
+/* several photos: one big polaroid at a time, flipping through while you hover */
+.peek.stack{width:300px!important;height:270px}
+.peek.stack .pk-card{width:270px!important;margin-left:-135px!important;padding:9px 9px 34px;transition:opacity .3s ease,transform .5s cubic-bezier(.2,.9,.3,1.05)}
+.peek.stack .pk-card img{aspect-ratio:4/3!important;object-position:50% 40%!important}
+.peek.stack .pk-card.wide img{object-position:0 0!important}
+.peek.stack .pk-card figcaption{font-size:17px;bottom:9px}
+.peek.stack.on .pk-card.out{opacity:0;transform:translate(calc(var(--dx) + 150px),calc(var(--dy) - 40px)) rotate(16deg) scale(.96);transition:opacity .35s ease,transform .45s cubic-bezier(.5,0,.6,1)}
+.pk-dots{position:absolute;left:0;right:0;top:calc(100% + 6px);display:flex;justify-content:center;gap:6px;opacity:0;transition:opacity .25s}
+.peek.on .pk-dots{opacity:1}
+.pk-dots i{width:6px;height:6px;border-radius:50%;background:rgba(38,36,31,.25);box-shadow:0 0 0 2px rgba(255,253,247,.8);transition:background .2s,transform .2s}
+.pk-dots i.on{background:#26241F;transform:scale(1.25)}
