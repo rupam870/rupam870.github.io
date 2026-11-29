@@ -1,4 +1,4 @@
-/* v6 — loading screen: the meadow paints itself in and I land on the hill */
+/* v6 — loading screen: the logo stamp opens its eyes, the meadow paints itself in, I land on the hill; the stamp flies home to the nav */
 (function(){
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var home=!location.hash||location.hash==='#/'||location.hash==='#';
@@ -9,7 +9,7 @@
   var el=document.createElement('div');el.className='pre';el.setAttribute('aria-hidden','true');
   el.innerHTML='<canvas class="pre-paint"></canvas><canvas class="pre-flow"></canvas>'+
    '<figure class="pre-me"><span class="tape"></span><img src="/img/pc-me.webp" alt=""><figcaption>me, on my way</figcaption></figure>'+
-   '<div class="pre-copy"><p class="pre-k">painting the meadow <b>0%</b></p><p class="pre-h"><span>Building</span> <span>a</span> <em>big</em> <span>life.</span></p></div>'+
+   '<div class="pre-copy"><svg class="pre-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="pl-m"><rect width="64" height="64" fill="#fff"/><g fill="#000"><circle cx="2.00" cy="2.00" r="2.6"/><circle cx="2.00" cy="62.00" r="2.6"/><circle cx="2.00" cy="2.00" r="2.6"/><circle cx="62.00" cy="2.00" r="2.6"/><circle cx="10.57" cy="2.00" r="2.6"/><circle cx="10.57" cy="62.00" r="2.6"/><circle cx="2.00" cy="10.57" r="2.6"/><circle cx="62.00" cy="10.57" r="2.6"/><circle cx="19.14" cy="2.00" r="2.6"/><circle cx="19.14" cy="62.00" r="2.6"/><circle cx="2.00" cy="19.14" r="2.6"/><circle cx="62.00" cy="19.14" r="2.6"/><circle cx="27.71" cy="2.00" r="2.6"/><circle cx="27.71" cy="62.00" r="2.6"/><circle cx="2.00" cy="27.71" r="2.6"/><circle cx="62.00" cy="27.71" r="2.6"/><circle cx="36.29" cy="2.00" r="2.6"/><circle cx="36.29" cy="62.00" r="2.6"/><circle cx="2.00" cy="36.29" r="2.6"/><circle cx="62.00" cy="36.29" r="2.6"/><circle cx="44.86" cy="2.00" r="2.6"/><circle cx="44.86" cy="62.00" r="2.6"/><circle cx="2.00" cy="44.86" r="2.6"/><circle cx="62.00" cy="44.86" r="2.6"/><circle cx="53.43" cy="2.00" r="2.6"/><circle cx="53.43" cy="62.00" r="2.6"/><circle cx="2.00" cy="53.43" r="2.6"/><circle cx="62.00" cy="53.43" r="2.6"/><circle cx="62.00" cy="2.00" r="2.6"/><circle cx="62.00" cy="62.00" r="2.6"/><circle cx="2.00" cy="62.00" r="2.6"/><circle cx="62.00" cy="62.00" r="2.6"/></g></mask></defs><g mask="url(#pl-m)"><rect x="2" y="2" width="60" height="60" fill="#F2E5CB"/><g class="pl-eye" style="transform-origin:22.5px 25px"><circle cx="22.5" cy="25" r="8.6" fill="#FFFDF7" stroke="#26241F" stroke-width="3.4"/><g class="pl-pp"><circle cx="22.5" cy="25" r="4.2" fill="#26241F"/><circle cx="21.2" cy="23.4" r="1.3" fill="#FFFDF7"/></g></g><g class="pl-eye" style="transform-origin:41.5px 25px"><circle cx="41.5" cy="25" r="8.6" fill="#FFFDF7" stroke="#26241F" stroke-width="3.4"/><g class="pl-pp"><circle cx="41.5" cy="25" r="4.2" fill="#26241F"/><circle cx="40.2" cy="23.4" r="1.3" fill="#FFFDF7"/></g></g><path d="M-2 64 V41 Q32 27 66 41 V64 Z" fill="#7E9A3E"/></g></svg><p class="pre-k">painting the meadow <b>0%</b></p><p class="pre-h"><span>Building</span> <span>a</span> <em>big</em> <span>life.</span></p></div>'+
    '<button class="pre-skip" type="button">skip</button>';
   document.documentElement.classList.add('pre-on');
   document.body.appendChild(el);
@@ -50,7 +50,20 @@
     fx.fillStyle=f.cc;fx.beginPath();fx.arc(0,0,r*.3,0,6.28);fx.fill();fx.restore();});}
 
   var k=el.querySelector('.pre-k b'),start=0,phase=0,doneAt=0,closed=false;
-  function close(){if(closed)return;closed=true;el.classList.add('out');document.documentElement.classList.remove('pre-on');setTimeout(function(){el.remove();},700);}
+  /* the logo stamp: drops in, eyes pop open, look around, then follow the cursor */
+  var logo=el.querySelector('.pre-logo'),pps=[].slice.call(el.querySelectorAll('.pl-pp')),lookT=[];
+  function look(x,y){pps.forEach(function(g){g.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+')');});}
+  function lookAt(cx,cy){var r=logo.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height*.4),d=Math.hypot(dx,dy)||1,m=3.6*Math.min(1,d/120);look(dx/d*m,dy/d*m);}
+  look(0,0);
+  [[420,function(){look(-3.4,0.6);}],[800,function(){look(3.4,0.4);}],[1180,function(){look(0,3.4);}],[1600,function(){look(2.4,-2.4);}]].forEach(function(s){lookT.push(setTimeout(s[1],s[0]));});
+  el.addEventListener('pointermove',function(e){lookT.forEach(clearTimeout);lookAt(e.clientX,e.clientY);});
+  function flyHome(){var to=document.querySelector('.top .name .wm-stamp');if(!to)return;var a=logo.getBoundingClientRect(),b=to.getBoundingClientRect();if(!b.width||!a.width)return;
+    var c=logo.cloneNode(true);c.querySelector('mask').id='pl-m2';c.querySelector('[mask]').setAttribute('mask','url(#pl-m2)');
+    c.style.cssText='position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;margin:0;z-index:2147483300;pointer-events:none;transform-origin:0 0;transition:transform .7s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 6px 12px rgba(38,36,31,.25))';
+    document.body.appendChild(c);to.style.opacity='0';logo.style.visibility='hidden';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+(b.width/a.width)+') rotate(-4deg)';});});
+    setTimeout(function(){to.style.opacity='';c.remove();},760);}
+  function close(){if(closed)return;closed=true;lookT.forEach(clearTimeout);try{flyHome();}catch(e){}el.classList.add('out');document.documentElement.classList.remove('pre-on');setTimeout(function(){el.remove();},700);}
   el.querySelector('.pre-skip').addEventListener('click',close);el.addEventListener('click',function(e){if(phase>=1)close();});
   addEventListener('keydown',function(e){if(e.key==='Escape')close();},{once:true});
 
