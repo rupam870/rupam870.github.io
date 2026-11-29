@@ -1,7 +1,6 @@
-/* cursor: one sea-teal dot and a one-word verb on things you can use */
+/* cursor: a sea-teal ball with a fading trail, a one-word verb on things you can use, and it changes colour to stay visible on dark or coloured things */
 .tc{--tc:#24707F;--tc-on:#FBF7EF}
 :root[data-theme="dark"] .tc{--tc:#7CC7D3;--tc-on:#14231F}
-.tc-trail{display:none!important}
 @media (hover:hover) and (pointer:fine){
   html.tc-on, html.tc-on *{cursor:none!important}
   html.tc-on input, html.tc-on textarea, html.tc-on [contenteditable="true"]{cursor:text!important}
@@ -21,3 +20,10 @@
 .tc-verb__w{left:14px!important;top:12px!important;white-space:nowrap;padding:7px 11px;border-radius:999px;background:var(--tc);color:var(--tc-on);font:500 12.5px/1 'Geist Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:lowercase;box-shadow:0 8px 20px -10px rgba(0,0,0,.45)}
 @media (prefers-reduced-motion:reduce){.tc-trail{display:none!important}}
 :root[data-theme="dark"] .tc-ball__dot{box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+
+.tc-ball__dot,.tc-trail__dot::before{transition:background .25s ease,box-shadow .25s ease}
+.tc.on-dark{--tc:#F4EFE6;--tc-on:#26241F}
+.tc.on-dark .tc-ball__dot,.tc.on-dark .tc-trail__dot::before{box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.tc.on-media{--tc:#FFFDF7;--tc-on:#26241F}
+.tc.on-media .tc-ball__dot{box-shadow:0 0 0 2px rgba(38,36,31,.55),0 2px 8px rgba(0,0,0,.3)}
+.tc.on-teal{--tc:#26241F;--tc-on:#FBF7EF}

@@ -35,10 +35,24 @@
   // a modal <dialog> (resume, image lightbox) sits in the top layer above everything, so the dot must live inside the open one
   function host(){ var d=document.querySelector('dialog[open]'), p=d&&d.matches(':modal')?d:document.body; if(p&&root.parentNode!==p) p.appendChild(root); }
   new MutationObserver(host).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['open']});
+  /* what is under the cursor: a photo/video, something dark, something teal-ish, or plain page */
+  var lastT=null,lastK='';
+  function surface(t){
+    if(!t||!t.closest) return '';
+    if(t.closest('img,video,canvas.jr-cv,picture,[data-zoom] img')&&!t.closest('.wm-stamp')) return 'media';
+    for(var e=t;e&&e!==document.documentElement;e=e.parentElement){
+      var c=getComputedStyle(e).backgroundColor, m=c.match(/[\d.]+/g); if(!m) continue; var a=m[3]===undefined?1:+m[3]; if(a<.5) continue;
+      var r=+m[0],g=+m[1],b=+m[2], L=(.2126*r+.7152*g+.0722*b)/255;
+      if(Math.abs(r-36)<40&&Math.abs(g-112)<45&&Math.abs(b-127)<45) return 'teal';
+      return L<.42?'dark':'';
+    }
+    return '';
+  }
   var cur='';
   document.addEventListener('mousemove',function(e){
     mx=e.clientX; my=e.clientY; root.classList.add('on'); host();
     var v=verbFor(e.target); if(v!==cur){cur=v; if(v) word.textContent=v; root.classList.toggle('verb',!!v);}
+    if(e.target!==lastT){lastT=e.target; var k=surface(e.target); if(k!==lastK){root.classList.remove('on-dark','on-media','on-teal'); if(k) root.classList.add('on-'+k); lastK=k;}}
     go();
   },{passive:true});
   document.addEventListener('mousedown',function(){root.classList.add('down')});
