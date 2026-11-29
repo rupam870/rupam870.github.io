@@ -7,7 +7,7 @@
   html.tc-on input, html.tc-on textarea, html.tc-on [contenteditable="true"]{cursor:text!important}
   html.tc-on #cursor-label{display:none!important}
 }
-.tc{position:fixed;inset:0;pointer-events:none;z-index:2147482500;opacity:0;transition:opacity .2s ease-out}
+.tc{position:fixed;inset:0;pointer-events:none;z-index:2147483590;opacity:0;transition:opacity .2s ease-out}
 .tc.on{opacity:1}
 .tc span{position:absolute;left:0;top:0;display:block}
 .tc-trail__dot::before,.tc-ball__dot{content:"";position:absolute;border-radius:50%;background:var(--tc);box-shadow:0 0 0 2px rgba(251,247,239,.7)}
