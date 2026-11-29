@@ -32,9 +32,12 @@
     if(t.closest('button,[role="button"],summary,label')) return 'click';
     return '';
   }
+  // a modal <dialog> (resume, image lightbox) sits in the top layer above everything, so the dot must live inside the open one
+  function host(){ var d=document.querySelector('dialog[open]'), p=d&&d.matches(':modal')?d:document.body; if(p&&root.parentNode!==p) p.appendChild(root); }
+  new MutationObserver(host).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['open']});
   var cur='';
   document.addEventListener('mousemove',function(e){
-    mx=e.clientX; my=e.clientY; root.classList.add('on');
+    mx=e.clientX; my=e.clientY; root.classList.add('on'); host();
     var v=verbFor(e.target); if(v!==cur){cur=v; if(v) word.textContent=v; root.classList.toggle('verb',!!v);}
     go();
   },{passive:true});
