@@ -122,3 +122,7 @@ main:has(.intro.v2){padding-top:28px!important}
   main:has(.intro.v2){padding-top:68px!important}
   .intro.v2{padding-bottom:122px!important}
 }
+/* no camera icons on hover words; the four proof titles in the plain font */
+.pk::after{display:none!important}
+.intro.v2 .proof b{font-family:var(--sans,'Geist'),system-ui,sans-serif!important;font-style:normal!important;font-weight:600!important;font-size:20px!important;letter-spacing:-.02em!important;line-height:1.25!important}
+@media (max-width:820px){.intro.v2 .proof b{font-size:17px!important}}
