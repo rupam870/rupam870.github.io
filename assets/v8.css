@@ -132,3 +132,12 @@ main:has(.intro.v2){padding-top:28px!important}
 .rec-hero .big em::before{content:" "}
 .rec-hero .ab-award img{aspect-ratio:3/2!important;height:auto!important}
 .rec-hero .ab-award img{position:static!important}
+/* dark mode: the "Where I've worked" ticket and the award card go dark too */
+:root[data-theme="dark"] .ab-list,:root[data-theme="dark"] .ab-awards{background:#1E1D21!important;color:#ECE8DF!important;box-shadow:inset 0 0 0 1px #2E2C31,0 22px 44px -30px rgba(0,0,0,.7)!important}
+:root[data-theme="dark"] .ab-list b{color:#F1EDE4!important}
+:root[data-theme="dark"] .ab-list div:first-child b{color:#7CC7D3!important}
+:root[data-theme="dark"] .ab-list span{color:#A9A49A!important}
+:root[data-theme="dark"] .ab-list div::after{color:#7D776D}
+/* X post cards: Rupam's photo instead of the R */
+.xav{overflow:hidden;background:#2A2830!important}
+.xav img{width:100%;height:100%;object-fit:cover;display:block}

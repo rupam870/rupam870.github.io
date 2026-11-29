@@ -149,7 +149,7 @@ const TWEETS = [
   { date:'23 Oct 2024', text:'Right? It\u2019s wild how much creativity comes out of Roorkee, even without a formal design degree. We just kinda figure things out as we go, but it\u2019s the best way to learn! Proud to be part of this crazy talented community \u{1F604}', media:()=>`<div class="xquote"><p><b>Charmie Kapoor</b> <span>@charmiekapoor \u00b7 18 Sept 2023</span></p><p>IIT Roorkee is absolutely killing it with the talent pool it brings to our design ecosystem every year.</p></div>`, url:'https://x.com/rupam_gumber/status/1849059656704143732' }
 ];
 const xPost = t => `<a class="xpost" href="${t.url}" target="_blank" rel="noopener">
-  <div class="xhead"><span class="xav" aria-hidden="true">R</span><span><span class="xname">Rupam</span><span class="xhandle">@rupam_gumber</span></span>${XLOGO}</div>
+  <div class="xhead"><span class="xav" aria-hidden="true"><img src="/img/rupam-avatar.webp" alt="" width="60" height="60" loading="lazy"></span><span><span class="xname">Rupam</span><span class="xhandle">@rupam_gumber</span></span>${XLOGO}</div>
   <div class="xtext">${t.text}</div>
   ${t.media?`<div class="xmedia">${t.media()}</div>`:''}
   <div class="xfoot"><span>View on X</span>${t.date?`<time>${t.date}</time>`:''}</div>
