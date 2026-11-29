@@ -158,3 +158,8 @@ main:has(.intro.v2){padding-top:28px!important}
 :root[data-theme="dark"] .pk{background:none!important;box-shadow:inset 0 -1.5px 0 rgba(244,214,140,.45)!important}
 :root[data-theme="dark"] .pk:hover,:root[data-theme="dark"] .pk.act{background:rgba(244,214,140,.10)!important;box-shadow:inset 0 -1.5px 0 rgba(244,214,140,.7)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pk{background:none!important;box-shadow:inset 0 -1.5px 0 rgba(244,214,140,.45)!important}}
+/* dark mode: polaroid frames go dark instead of cream */
+:root[data-theme="dark"] :is(.snap .zoom,.ab-award .zoom,.hm-photo,.st-photo .zoom,.pk-card){background:#26252A!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 36px -20px rgba(0,0,0,.8)!important}
+:root[data-theme="dark"] :is(.snap,.ab-award,.st-photo,.hero-me,.pk-card) :is(figcaption,.cap,span.cap){color:#BDB7AC!important}
+:root[data-theme="dark"] :is(.snap,.st-photo,.pk-card,.rec-hero) .tape,:root[data-theme="dark"] .pk-tape{opacity:.6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.snap .zoom,.ab-award .zoom,.hm-photo,.st-photo .zoom,.pk-card){background:#26252A!important}}
