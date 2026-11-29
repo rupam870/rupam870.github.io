@@ -56,3 +56,12 @@ main:has(.intro.v2){padding-top:36px!important}
 @media (min-width:901px){.intro.v2 .proof{margin-right:190px}}
 html.pv-lock .rw-launch,html.pv-lock .rw-close-fab,html.pv-lock .rw-panel,html.pv-lock .rw-peek{visibility:hidden!important}
 .at-bento .comp-tile:not(.full) .comp-p{aspect-ratio:16/10!important}
+/* dizzy stamp on hover */
+.wm-stamp .sp{opacity:0;transition:opacity .2s}
+.wm-stamp.spiral .sp{opacity:1;animation:wmSpin .8s linear infinite}
+.wm-stamp.spiral .sp:nth-of-type(2){animation-direction:reverse}
+.wm-stamp.spiral .pp{opacity:0}
+.wm-stamp .pp{transition:opacity .2s}
+.wm-stamp.dizzy{animation:wmWobble .5s ease-in-out infinite alternate}
+@keyframes wmSpin{to{transform:rotate(360deg)}}
+@keyframes wmWobble{from{transform:rotate(-9deg) scale(1.06)}to{transform:rotate(5deg) scale(1.06)}}
